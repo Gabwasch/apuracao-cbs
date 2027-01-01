@@ -1,0 +1,6 @@
+pdfminer.six==20260107
+pdfplumber==0.11.11
+psycopg==3.3.10
+psycopg-binary==3.3.10
+pytest==9.2.0
+reportlab==5.1.3

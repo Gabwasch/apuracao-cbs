@@ -1,0 +1,31 @@
+# Portal estático (build do Vite) atrás do túnel da Cloudflare: o TLS termina na Cloudflare, aqui é HTTP interno.
+# SUPABASE_ORIGEM ex.: https://<ref>.supabase.co  (API, login, funções e o PDF por link assinado)
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	@semtls header X-Forwarded-Proto http
+	redir @semtls https://{host}{uri} 308
+
+	encode zstd gzip
+	root * /srv/portal
+	try_files {path} /index.html
+	file_server
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' {$SUPABASE_ORIGEM}; frame-src {$SUPABASE_ORIGEM}; object-src 'none'; base-uri 'none'; form-action 'self' https://login.microsoftonline.com {$SUPABASE_ORIGEM}; frame-ancestors 'none'"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		-Server
+	}
+
+	@html path / /index.html
+	header @html Cache-Control "no-store"
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+}

@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+!.env.example
+# Nunca versionar notas reais nem saídas com dados pessoais
+amostra/
+saida/
+*.real.pdf
+node_modules/
+dist/
+amostra-sintetica/
+supabase/.temp/
+supabase/.branches/
+
+# exemplos de configuração SEM valores podem ser versionados
+!.env.exemplo
+# segredos da VPS nunca vão para o git
+deploy/.env
+deploy/segredos/
+deploy/portal-dist/
+*.tsbuildinfo

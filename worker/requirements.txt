@@ -1,0 +1,5 @@
+# Dependências do worker em produção (a imagem Docker instala só isto).
+pdfplumber==0.11.11
+pdfminer.six==20260107
+cryptography==51.0.1
+tzdata
